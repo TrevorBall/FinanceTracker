@@ -1,37 +1,66 @@
 package com.trevor.financetracker.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import com.trevor.financetracker.model.Transaction
 import com.trevor.financetracker.repository.TransactionRepository
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
-class TransactionViewModel : ViewModel() {
+class TransactionViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val transactionRepository =
+        TransactionRepository(application)
 
     val transactions: StateFlow<List<Transaction>> =
-        TransactionRepository.transactions
+        transactionRepository.transactions.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5000),
+            emptyList()
+        )
 
     val balance: Double
-        get() = TransactionRepository.getBalance()
+        get() = transactions.value
+            .filter { it.type == com.trevor.financetracker.model.TransactionType.INCOME }
+            .sumOf { it.amount } -
+                transactions.value
+                    .filter { it.type == com.trevor.financetracker.model.TransactionType.EXPENSE }
+                    .sumOf { it.amount }
 
     val totalIncome: Double
-        get() = TransactionRepository.getTotalIncome()
+        get() = transactions.value
+            .filter { it.type == com.trevor.financetracker.model.TransactionType.INCOME }
+            .sumOf { it.amount }
 
     val totalExpenses: Double
-        get() = TransactionRepository.getTotalExpenses()
+        get() = transactions.value
+            .filter { it.type == com.trevor.financetracker.model.TransactionType.EXPENSE }
+            .sumOf { it.amount }
+
+    fun getTransaction(id: String): Transaction? {
+        return transactions.value.find {
+            it.id.toString() == id
+        }
+    }
 
     fun addTransaction(transaction: Transaction) {
-        TransactionRepository.addTransaction(transaction)
+        viewModelScope.launch {
+            transactionRepository.addTransaction(transaction)
+        }
     }
 
     fun updateTransaction(transaction: Transaction) {
-        TransactionRepository.updateTransaction(transaction)
+        viewModelScope.launch {
+            transactionRepository.updateTransaction(transaction)
+        }
     }
 
     fun deleteTransaction(transaction: Transaction) {
-        TransactionRepository.deleteTransaction(transaction)
-    }
-
-    fun getTransaction(id: String): Transaction? {
-        return TransactionRepository.getTransaction(id)
+        viewModelScope.launch {
+            transactionRepository.deleteTransaction(transaction)
+        }
     }
 }

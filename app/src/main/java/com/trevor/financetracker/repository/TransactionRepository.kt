@@ -1,58 +1,56 @@
 package com.trevor.financetracker.repository
 
-import com.trevor.financetracker.data.SampleData
+import android.content.Context
+import androidx.room.Room
+import com.trevor.financetracker.database.FinanceDatabase
 import com.trevor.financetracker.model.Transaction
 import com.trevor.financetracker.model.TransactionType
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import java.util.UUID
 
-object TransactionRepository {
+class TransactionRepository(context: Context) {
 
-    private val _transactions =
-        MutableStateFlow(SampleData.transactions.toList())
+    private val database = Room.databaseBuilder(
+        context.applicationContext,
+        FinanceDatabase::class.java,
+        "finance-database"
+    ).build()
 
-    val transactions: StateFlow<List<Transaction>> =
-        _transactions.asStateFlow()
+    private val transactionDao = database.transactionDao()
 
-    fun addTransaction(transaction: Transaction) {
-        _transactions.value = _transactions.value + transaction
+    val transactions: Flow<List<Transaction>> =
+        transactionDao.getTransactions()
+
+    suspend fun addTransaction(transaction: Transaction) {
+        transactionDao.insertTransaction(transaction)
     }
 
-    fun updateTransaction(updatedTransaction: Transaction) {
-        _transactions.value =
-            _transactions.value.map {
-                if (it.id == updatedTransaction.id)
-                    updatedTransaction
-                else
-                    it
-            }
+    suspend fun updateTransaction(transaction: Transaction) {
+        transactionDao.updateTransaction(transaction)
     }
 
-    fun deleteTransaction(transaction: Transaction) {
-        _transactions.value =
-            _transactions.value.filter {
-                it.id != transaction.id
-            }
+    suspend fun deleteTransaction(transaction: Transaction) {
+        transactionDao.deleteTransaction(transaction)
     }
 
-    fun getTotalIncome(): Double =
-        _transactions.value
+    suspend fun getTransaction(id: String): Transaction? {
+        return transactionDao.getTransaction(UUID.fromString(id))
+    }
+
+    suspend fun getTotalIncome(): Double {
+        return transactions.first()
             .filter { it.type == TransactionType.INCOME }
             .sumOf { it.amount }
-
-    fun getTotalExpenses(): Double =
-        _transactions.value
-            .filter { it.type == TransactionType.EXPENSE }
-            .sumOf { it.amount }
-
-    fun getBalance(): Double =
-        getTotalIncome() - getTotalExpenses()
-
-    fun getTransaction(id: String): Transaction? {
-        return _transactions.value.find {
-            it.id.toString() == id
-        }
     }
 
+    suspend fun getTotalExpenses(): Double {
+        return transactions.first()
+            .filter { it.type == TransactionType.EXPENSE }
+            .sumOf { it.amount }
+    }
+
+    suspend fun getBalance(): Double {
+        return getTotalIncome() - getTotalExpenses()
+    }
 }
