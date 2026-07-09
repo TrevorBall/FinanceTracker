@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Finance Tracker</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard">Dashboard</string>
+    <string name="current_balance">Current Balance</string>
+    <string name="total_deposits">Total Deposits</string>
+    <string name="total_spent">Total Spent</string>
+    <string name="saved_toward_goals">Saved Toward Goals</string>
+    <string name="balance_amount">$816.33</string>
+    <string name="spent_amount">$0.00</string>
+    <string name="goals_amount">$662.00</string>
+
+    <!-- Buttons -->
+    <string name="add_transaction">Add Transaction</string>
+    <string name="add_goal">Add Goal</string>
+    <string name="add_category">Add Category</string>
+
+    <!-- Screens -->
+    <string name="transactions">Transactions</string>
+    <string name="goals">Goals</string>
+    <string name="categories">Categories</string>
+    <string name="note_placeholder">Transaction Note</string>
+    <string name="add_transaction_title">Add Transaction</string>
+    <string name="merchant">Merchant</string>
+    <string name="note">Note</string>
+    <string name="amount">Amount</string>
+    <string name="category">Category</string>
+    <string name="transaction_type">Transaction Type</string>
+    <string name="income">Income</string>
+    <string name="expense">Expense</string>
+    <string name="date">Date</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+
+    <string name="merchant_hint">Enter merchant name</string>
+    <string name="note_hint">Optional note</string>
+    <string name="amount_hint">0.00</string>
+    <string name="select_category">Select a category</string>
+
+    <string name="update">Update</string>
+
+    <!-- Samples -->
+    <string name="sample_paycheck">Paycheck</string>
+    <string name="sample_coffee">Coffee</string>
+    <string name="sample_gas">Gas</string>
+    <string name="sample_walmart">Walmart</string>
+    <string name="no_transactions">No transactions yet</string>
+    <string name="transaction_placeholder">Transaction</string>
+    <string name="category_placeholder">Category</string>
+    <string name="date_placeholder">Date</string>
+    <string name="amount_placeholder">$0.00</string>
+
+</resources>

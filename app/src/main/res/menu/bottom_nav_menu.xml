@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/dashboardFragment"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="@string/dashboard" />
+
+    <item
+        android:id="@+id/transactionsFragment"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="@string/transactions" />
+
+    <item
+        android:id="@+id/goalsFragment"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="@string/goals" />
+
+    <item
+        android:id="@+id/categoriesFragment"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="@string/categories" />
+
+</menu>

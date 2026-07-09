@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.trevor.financetracker.ui.DashboardFragment"
+        android:label="@string/dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/transactionsFragment"
+        android:name="com.trevor.financetracker.ui.TransactionsFragment"
+        android:label="@string/transactions"
+        tools:layout="@layout/fragment_transactions">
+
+        <action
+            android:id="@+id/action_transactionsFragment_to_transactionDetailFragment"
+            app:destination="@id/transactionDetailFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/goalsFragment"
+        android:name="com.trevor.financetracker.ui.GoalsFragment"
+        android:label="@string/goals"
+        tools:layout="@layout/fragment_goals" />
+
+    <fragment
+        android:id="@+id/categoriesFragment"
+        android:name="com.trevor.financetracker.ui.CategoriesFragment"
+        android:label="@string/categories"
+        tools:layout="@layout/fragment_categories" />
+
+    <fragment
+        android:id="@+id/transactionDetailFragment"
+        android:name="com.trevor.financetracker.ui.TransactionDetailFragment"
+        android:label="@string/add_transaction_title"
+        tools:layout="@layout/fragment_transaction_detail">
+
+        <argument
+            android:name="transactionId"
+            app:argType="string"
+            android:defaultValue="" />
+
+    </fragment>
+
+</navigation>

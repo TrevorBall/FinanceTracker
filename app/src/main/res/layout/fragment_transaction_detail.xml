@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/add_transaction_title"
+            android:textColor="@color/purple_dark"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:text="@string/merchant"
+            style="@style/FormLabel" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/FormInputLayout">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/merchantEditText"
+                style="@style/FormEditText"
+                android:hint="@string/merchant_hint" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:text="@string/note"
+            style="@style/FormLabel" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/FormInputLayout">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/noteEditText"
+                style="@style/FormEditText"
+                android:hint="@string/note_hint" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:text="@string/amount"
+            style="@style/FormLabel" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/FormInputLayout">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/amountEditText"
+                style="@style/FormEditText"
+                android:hint="@string/amount_hint"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:text="@string/category"
+            style="@style/FormLabel" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/categoryTextInputLayout"
+            style="@style/FormInputLayout"
+            app:endIconMode="dropdown_menu">
+
+            <AutoCompleteTextView
+                android:id="@+id/categoryAutoCompleteTextView"
+                style="@style/FormEditText"
+                android:hint="@string/select_category"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:text="@string/transaction_type"
+            style="@style/FormLabel" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/typeToggleGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="22dp"
+            app:singleSelection="true"
+            app:selectionRequired="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/incomeButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="@string/income" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/expenseButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="@string/expense" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <TextView
+            android:text="@string/date"
+            style="@style/FormLabel" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/FormInputLayout"
+            app:endIconDrawable="@android:drawable/ic_menu_today"
+            app:endIconMode="custom">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/dateEditText"
+                style="@style/FormEditText"
+                android:focusable="false"
+                android:clickable="true"
+                android:hint="@string/date"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/deleteButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="@string/delete"
+                android:textColor="@android:color/holo_red_dark"
+                android:visibility="gone"/>
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="wrap_content"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancelButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="@string/cancel"/>
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="wrap_content"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/saveButton"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="@string/save"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
